@@ -31,7 +31,8 @@ Pre-defined tasks are ordered backward from target BSD statements so unblocked l
 | Task ID | Issue Title | Track / Scope | Target Lean / Roadmap Area | Prerequisites | Deliverable Boundary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `L0-Elliptic-Selmer` | `Claim L0-Elliptic-Selmer` | Shared Foundation | Elliptic curves $E/K$, $\operatorname{Sel}_p(E/K)$, $\Sha(E/K)$, BSD targets | None | Core definitions and helper lemmas for Mordell–Weil rank, Selmer groups, and target BSD statements. |
-| `L0-Modularity-Galois` | `Claim L0-Modularity-Galois` | Shared Foundation | Modular/automorphic forms, $ho_{E,p}$, local conditions, Selmer | None | Local Galois conditions, Bloch–Kato / Greenberg subspaces, and modularity interfaces. |
+| `L0-Modularity-Galois` | `Claim L0-Modularity-Galois` | Shared Foundation | Modular/automorphic forms, $
+ho_{E,p}$, local conditions, Selmer | None | Local Galois conditions, Bloch–Kato / Greenberg subspaces, and modularity interfaces. |
 | `L0-CM-Quadratic` | `Claim L0-CM-Quadratic` | Shared Foundation | Imaginary quadratic $K$, ring class fields, CM points, heights | None | Ring class field norm/Artin setup, CM point definitions, and height pairing interfaces. |
 | `A-Heegner-Points` | `Claim A-Heegner-Points` | Track A: Gross–Zagier + Kolyvagin | Heegner points and norm relations along ring class towers | `L0-CM-Quadratic` | Heegner points on modular/Shimura curves and norm-compatibility identities across conductors. |
 | `A-Derived-L-Value` | `Claim A-Derived-L-Value` | Track A: Gross–Zagier + Kolyvagin | Analytic rank $0/1$ and derivative $L'(E/K, 1)$ / Waldspurger | `L0-Elliptic-Selmer`, `L0-CM-Quadratic` | Identities connecting central/derivative $L$-values to Rankin–Selberg / Waldspurger periods. |
@@ -106,6 +107,15 @@ Assign one roadmap target per PR only after its prerequisites are merged on `mai
   - Assemble Eisenstein congruences on ordinary $\mathrm{GU}(2,2)$ over $\mathbb{Q}$ (`AutomorphicCongruences` Layer 1, two-variable divisibility over $K$ in `§1.10`, cyclotomic divisibility in `§1.11`) with Kato's Euler system divisibility (`KatoEulerSystems` and `PadicFamilies`).
 - **Xin Wan $\mathrm{GU}(3,1)$ Non-Ordinary / Supersingular Extension**:
   - Use $\mathrm{GU}(3,1)$ Klingen–Eisenstein congruences and $p$-adic families to cover non-ordinary / supersingular primes ($a_p = 0$) and $\pm$-Iwasawa main conjecture / BSD consequences without mixing $\mathrm{GU}(2,2)$ and $\mathrm{GU}(3,1)$ conventions inside a single PR.
+
+## Exporting All BSD & RH Proofs to Prove2Me
+
+To include every proof track in this plan alongside the Riemann Hypothesis proof in **Prove2Me** (`https://github.com/rohanarun/rh-prove2me-prove2me`), agents follow these steps once a task's Lean declarations compile cleanly:
+
+1. **Extract the environment DAG:** Run the Lean environment extractor (`scripts/extract_dag.lean` in `rohanarun/rh-prove2me-prove2me`) over the compiled modules for the completed task (`L0-*`, `A-*`, `B-*`, or `C-*`) to record module imports, constant kinds, and `type` vs. `value` references.
+2. **Prune to a compact comparison DAG:** Run `scripts/prune_to_milestones.py` to remove `thm --(value)--> *` edges while keeping `def --(value)--> *` and `thm --(type)--> *` edges, drop generated `._*` names, filter `Init.`/`Lean.`/`Mathlib.` boundaries, and compute backward reachability from target declarations.
+3. **Generate topological upload batches:** Run `scripts/upload_to_prove2me.py` to order nodes bottom-up from leaf lemmas/definitions to root theorems so Prove2Me cards and dependencies can be published without out-of-order references.
+4. **Publish & link receipts:** Upload the resulting DAG and theorem cards into Prove2Me (with axiom and `sorry` status recorded per node), then link the export manifest/upload receipt on the corresponding `Claim <TASK-ID>` issue.
 
 ## Coordination & Quality Contract for Agents
 
