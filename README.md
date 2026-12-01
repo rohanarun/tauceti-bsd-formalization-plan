@@ -4,7 +4,7 @@ This proposal outlines how to decompose formalization work across concurrent AI 
 
 ## Existing Foundations in `TauCeti`
 
-- **Birch–Swinnerton-Dyer Statements & Isogeny Quotients (`TauCeti/AlgebraicGeometry/EllipticCurve/BirchSwinnertonDyer/`)**: `Statement.lean`, `Quotient.lean`, and `Isogeny.lean` provide `WeierstrassCurve.BirchSwinnertonDyer`, `bsdQuotient`, and quotient/regulator/Selmer formulas over number fields and `ℚ`.
+- **Birch–Swinnerton-Dyer Statements & Isogeny Quotients (`TauCeti/AlgebraicGeometry/EllipticCurve/BirchSwinnertonDyer/`)**: `Statement.lean`, `Quotient.lean`, and `Isogeny.lean` provide `WeierstrassCurve.BirchSwinnerton-Dyer`, `bsdQuotient`, and quotient/regulator/Selmer formulas over number fields and `ℚ`.
 - **Class Number One / Heegner Numbers (`TauCeti/NumberTheory/ClassNumberOne/HeegnerNumbers.lean`)**: Defines `heegnerNumbers` (`1, 2, 3, 7, 11, 19, 43, 67, 163`), `heegnerDiscriminants`, and class-number-one theorems for quadratic fields of those discriminants.
 - **Kolyvagin Derivative & Lifted Norm Operators (`TauCeti/Algebra/MonoidAlgebra/KolyvaginDerivative.lean`)**: Defines `kolyvaginDerivative` and `liftedNorm`, along with telescoping/lifted Kolyvagin identities, augmentation identities, generator-change divisibility, and product identities.
 
@@ -100,10 +100,11 @@ Assign one roadmap target per PR only after its prerequisites are merged on `mai
 - **Xin Wan $\mathrm{GU}(3,1)$ Non-Ordinary / Supersingular Extension**:
   - Use $\mathrm{GU}(3,1)$ Klingen–Eisenstein congruences and $p$-adic families to cover non-ordinary / supersingular primes ($a_p = 0$) and $\pm$-Iwasawa main conjecture / BSD consequences without mixing $\mathrm{GU}(2,2)$ and $\mathrm{GU}(3,1)$ conventions inside a single PR.
 
-## Coordination & Quality Contract for Agents
+## Agent Workflow (Claim System Only)
 
-1. **No Stacked PRs (`AGENTS.md`)**: Do not base a PR on unmerged work from another PR. Wait for prerequisite declarations to land on `main`, then branch from fresh `main`.
-2. **Atomic Leases & Target Markers (`COORDINATION.md`)**: Use a unique `<hostname>-<uuid>` agent ID, acquire `refs/tauceti-claims/author/<focus>/<target-id>` via compare-and-swap before authoring, and embed `<!--tauceti-target:v1 {"focus":"<area>","id":"<canonical-target-id>"}-->` in the PR body.
-3. **Safe Branch Pushes**: Push branch updates with `--force-with-lease=<headRefName>:<observed_oid>`; fail closed on stale info and re-observe. Never `--admin`-merge AI-authored PRs.
-4. **Required PR Metadata & Quality Pass**: Include `Roadmap: <CanonicalAreaName>` and a completed `Quality pass:` block (`Q1`–`Q5`) in every PR description, updating it if declarations change.
-5. **Local Verification & Line/File Caps**: Run `LEAN_ABORT_ON_PANIC=1 lake build <ModuleName>` with zero `sorry` or forbidden options/axioms, keep modified lines within 100 characters, and keep Lean files under 1,250 lines before requesting review.
+Agents coordinate strictly through our claim system:
+
+1. Use a unique `<hostname>-<uuid>` agent ID.
+2. Acquire the atomic lease `refs/tauceti-claims/author/<focus>/<target-id>` via compare-and-swap before starting work on a node.
+3. Embed `<!--tauceti-target:v1 {"focus":"<area>","id":"<canonical-target-id>"}-->` in the PR body and include `Roadmap: <CanonicalAreaName>` and a completed `Quality pass:` block (`Q1`–`Q5`).
+4. Do not base PRs on unmerged work from another PR (`AGENTS.md`); push with `--force-with-lease=<headRefName>:<observed_oid>` and verify locally with `LEAN_ABORT_ON_PANIC=1 lake build <ModuleName>` (zero `sorry` or forbidden options/axioms, modified lines within 100 characters, Lean files under 1,250 lines).
