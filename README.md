@@ -31,8 +31,7 @@ Pre-defined tasks are ordered backward from target BSD statements so unblocked l
 | Task ID | Issue Title | Track / Scope | Target Lean / Roadmap Area | Prerequisites | Deliverable Boundary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `L0-Elliptic-Selmer` | `Claim L0-Elliptic-Selmer` | Shared Foundation | Elliptic curves $E/K$, $\operatorname{Sel}_p(E/K)$, $\Sha(E/K)$, BSD targets | None | Core definitions and helper lemmas for Mordell–Weil rank, Selmer groups, and target BSD statements. |
-| `L0-Modularity-Galois` | `Claim L0-Modularity-Galois` | Shared Foundation | Modular/automorphic forms, $
-ho_{E,p}$, local conditions, Selmer | None | Local Galois conditions, Bloch–Kato / Greenberg subspaces, and modularity interfaces. |
+| `L0-Modularity-Galois` | `Claim L0-Modularity-Galois` | Shared Foundation | Modular/automorphic forms, $\rho_{E,p}$, local conditions, Selmer 
 | `L0-CM-Quadratic` | `Claim L0-CM-Quadratic` | Shared Foundation | Imaginary quadratic $K$, ring class fields, CM points, heights | None | Ring class field norm/Artin setup, CM point definitions, and height pairing interfaces. |
 | `A-Heegner-Points` | `Claim A-Heegner-Points` | Track A: Gross–Zagier + Kolyvagin | Heegner points and norm relations along ring class towers | `L0-CM-Quadratic` | Heegner points on modular/Shimura curves and norm-compatibility identities across conductors. |
 | `A-Derived-L-Value` | `Claim A-Derived-L-Value` | Track A: Gross–Zagier + Kolyvagin | Analytic rank $0/1$ and derivative $L'(E/K, 1)$ / Waldspurger | `L0-Elliptic-Selmer`, `L0-CM-Quadratic` | Identities connecting central/derivative $L$-values to Rankin–Selberg / Waldspurger periods. |
