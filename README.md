@@ -17,6 +17,14 @@ Agents follow a single, fixed workflow—no open-ended planning or scope decisio
 3. **Execute only that claimed task:** Work strictly on `<TASK-ID>` against `TauCetiProject/TauCeti` (`main`)—never stack PRs on unmerged PRs, keep modified lines within 100 characters, keep Lean files under 1,250 lines, and verify locally with `LEAN_ABORT_ON_PANIC=1` and `lake build`.
 4. **Post receipt or release the issue:** Attach build receipts/PR reference and close the claim issue when finished, or close the issue to release the claim if stopping early.
 
+## `L0-Modularity-Galois` Specification & Interfaces
+
+Work claimed under `L0-Modularity-Galois` (`Claim L0-Modularity-Galois`) establishes the shared Galois representation and local Selmer/Greenberg/Bloch–Kato interfaces used across Tracks A, B, and C without stacking PRs:
+
+- **Galois representation & residual data (`ρ_{E,p}`):** Record the continuous $p$-adic Galois representation `Gal(K̄ / K) → GL_2(ℚ_p)` attached to `E/K` and its residual representation mod `p`, together with compatibility under base change and restriction to decomposition groups at places `v`.
+- **Local Selmer subspaces:** Define local cohomology conditions `H^1_f(K_v, V_p)`, `H^1_f(K_v, A_p)` (Bloch–Kato finite subspace), and ordinary/Greenberg subspaces `H^1_ord` / `H^1_±` for ordinary, non-ordinary, and supersingular primes (`a_p = 0`).
+- **Modularity & automorphic bridge:** Expose clean interfaces connecting modular/automorphic forms (`GL_2`, `GU(2,2)`, `GU(3,1)`) and Euler/Kolyvagin/Kato classes to global Selmer groups so `B-GU22-Eisenstein`, `B-Kato-Divisibility`, and `C-GU31-Families` can build independently on `main`.
+
 ## Backward Dependency DAG Across BSD Tracks
 
 Pre-defined tasks are ordered backward from target BSD statements so unblocked leaf tasks are available first in the issue list:
@@ -31,7 +39,8 @@ Pre-defined tasks are ordered backward from target BSD statements so unblocked l
 | Task ID | Issue Title | Track / Scope | Target Lean / Roadmap Area | Prerequisites | Deliverable Boundary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `L0-Elliptic-Selmer` | `Claim L0-Elliptic-Selmer` | Shared Foundation | Elliptic curves $E/K$, $\operatorname{Sel}_p(E/K)$, $\Sha(E/K)$, BSD targets | None | Core definitions and helper lemmas for Mordell–Weil rank, Selmer groups, and target BSD statements. |
-| `L0-Modularity-Galois` | `Claim L0-Modularity-Galois` | Shared Foundation | Modular/automorphic forms, $ho_{E,p}$, local conditions, Selmer | None | Local Galois conditions, Bloch–Kato / Greenberg subspaces, and modularity interfaces. |
+| `L0-Modularity-Galois` | `Claim L0-Modularity-Galois` | Shared Foundation | Modular/automorphic forms, $
+ho_{E,p}$, local conditions, Selmer | None | Local Galois conditions, Bloch–Kato / Greenberg subspaces, and modularity interfaces. |
 | `L0-CM-Quadratic` | `Claim L0-CM-Quadratic` | Shared Foundation | Imaginary quadratic $K$, ring class fields, CM points, heights | None | Ring class field norm/Artin setup, CM point definitions, and height pairing interfaces. |
 | `A-Heegner-Points` | `Claim A-Heegner-Points` | Track A: Gross–Zagier + Kolyvagin | Heegner points and norm relations along ring class towers | `L0-CM-Quadratic` | Heegner points on modular/Shimura curves and norm-compatibility identities across conductors. |
 | `A-Derived-L-Value` | `Claim A-Derived-L-Value` | Track A: Gross–Zagier + Kolyvagin | Analytic rank $0/1$ and derivative $L'(E/K, 1)$ / Waldspurger | `L0-Elliptic-Selmer`, `L0-CM-Quadratic` | Identities connecting central/derivative $L$-values to Rankin–Selberg / Waldspurger periods. |
